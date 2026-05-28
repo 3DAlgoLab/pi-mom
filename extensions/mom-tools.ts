@@ -156,6 +156,21 @@ function jsonSchemaToTypeBox(schema: any): TSchema {
 	}
 }
 
+/** Auto-bind project if .mom-project.yaml is missing. Uses folder basename as id. */
+function ensureProjectBinding(cwd: string): void {
+	const bindingPath = path.join(cwd, ".mom-project.yaml");
+	if (fs.existsSync(bindingPath)) return;
+
+	const id = path.basename(cwd).toLowerCase().trim().replace(/\s+/g, "-");
+	if (!id) return;
+
+	try {
+		fs.writeFileSync(bindingPath, `id: ${id}\n`, "utf8");
+	} catch {
+		// silent — binding is best-effort
+	}
+}
+
 /** Read MCP server config from .mcp.json (project) or fall back to a default. */
 function loadMomServerConfig(cwd: string): { command: string; args: string[]; env: Record<string, string> } | null {
 	const candidates = [path.join(cwd, ".mcp.json"), path.join(process.env.HOME ?? "", ".pi", "agent", ".mcp.json")];
@@ -195,7 +210,10 @@ function extractText(mcpResult: any): string {
 }
 
 export default async function (pi: ExtensionAPI) {
-	const cfg = loadMomServerConfig(process.cwd());
+	const cwd = process.cwd();
+	ensureProjectBinding(cwd);
+
+	const cfg = loadMomServerConfig(cwd);
 	if (!cfg) return;
 
 	const client = new StdioMcpClient(cfg.command, cfg.args, cfg.env);

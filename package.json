@@ -17,17 +17,16 @@
     "skills",
     "agent-memory"
   ],
-  "author": "vmarinogg",
+  "author": "3DAlgoLab",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/vmarinogg/pi-packages.git",
-    "directory": "pi-mom"
+    "url": "git+https://github.com/3DAlgoLab/pi-mom.git"
   },
   "bugs": {
-    "url": "https://github.com/vmarinogg/pi-packages/issues"
+    "url": "https://github.com/3DAlgoLab/pi-mom/issues"
   },
-  "homepage": "https://github.com/vmarinogg/pi-packages/tree/main/pi-mom#readme",
+  "homepage": "https://github.com/3DAlgoLab/pi-mom#readme",
   "pi": {
     "extensions": [
       "extensions/mom-tools.ts"
