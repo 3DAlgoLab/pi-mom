@@ -1,6 +1,6 @@
 {
   "name": "pi-mom",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "description": "MOM native Pi extension \u2014 registers MOM tools directly in the Pi coding agent",
   "type": "module",
   "files": [
@@ -30,6 +30,9 @@
   "pi": {
     "extensions": [
       "extensions/mom-tools.ts"
+    ],
+    "skills": [
+      "skills"
     ]
   },
   "peerDependencies": {
