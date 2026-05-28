@@ -1,0 +1,42 @@
+{
+  "name": "pi-mom",
+  "version": "0.1.8",
+  "description": "MOM native Pi extension \u2014 registers MOM tools directly in the Pi coding agent",
+  "type": "module",
+  "files": [
+    "extensions",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "pi-package",
+    "mom",
+    "mcp",
+    "memory",
+    "skills",
+    "agent-memory"
+  ],
+  "author": "vmarinogg",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vmarinogg/pi-packages.git",
+    "directory": "pi-mom"
+  },
+  "bugs": {
+    "url": "https://github.com/vmarinogg/pi-packages/issues"
+  },
+  "homepage": "https://github.com/vmarinogg/pi-packages/tree/main/pi-mom#readme",
+  "pi": {
+    "extensions": [
+      "extensions/mom-tools.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "dependencies": {
+    "typebox": "*"
+  }
+}
